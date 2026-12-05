@@ -1,15 +1,139 @@
-3A Retopology v1.0 (LightWave 3D Modeler Plugin)3A Retopology v1.0 is an interactive retopology and sculpting plugin for LightWave 3D Modeler (Windows 64-bit). Built to give artists tactile, predictable control over mesh deformation and topology relaxation, v1.0 introduces independent Grab and Smooth brushes powered by real-time customizable falloff curves.[MEDIA PLACEHOLDER: Main v1.0 Banner / Overview GIF]
-Replace the link below with a showcase GIF or hero image of 3A Retopology v1.0 in action inside LightWave Modeler:![3A Retopology v1.0 Showcase](assets/media/3a_retopology_v1_demo.gif)
-📋 Table of ContentsInstallationKey Features in v1.0Tools & Controls GuideFalloff Profiles & Curve DisplayGrab Tab (Deformation)Smooth Tab (Relaxation)Keyboard & Mouse ShortcutsPro Tips & Workflow TricksVersion 1.0 Release Notes💻 InstallationDownload 3A_Retopology_v1.0.zip from the Releases page.Extract the .p plugin file (compiled for Windows 64-bit) into your LightWave 3D plugins directory.Open LightWave Modeler.Go to Utilities > Plugins > Add Plugins (or press Alt + F11) and select the extracted .p file.Activate the tool and press n to open the Numeric panel and access all brush controls.[MEDIA PLACEHOLDER: Installation & Numeric Panel Overview]![Numeric Panel Overview](assets/images/numeric_panel_v1.png)
-✨ Key Features in v1.0Independent Brush Memory: The Grab and Smooth tabs store their own falloff curves and settings separately, allowing instant switching without losing your custom brush setup.Crisp Real-Time Curve Preview: Built with LightWave SDK's native XPanels dThumbnail control, the preview box renders clean, artifact-free falloff curves in real time as you adjust sliders or switch presets.Dual-Slope Curve Shaping: Sculpt both the outer edge (Edge Slope) and the core (Center Slope) of your brush influence independently.🛠 Tools & Controls Guide1. Falloff Profiles & Curve DisplayBoth Grab and Smooth tabs include four preset falloff profiles and two slope sliders. Both brushes initialize in Smooth mode by default.Edge Slope: Adjusts the steepness of the curve near the outer perimeter of the brush.Center Slope: Adjusts the steepness of the curve near the center peak of the brush.Preset ProfileEdge SlopeCenter SlopeVisual Shape & Mesh BehaviorSmooth (Default)00Bell-shaped curve: Smooth top and soft edges for organic, natural blending.Linear5050Straight-sided triangle: Constant, uniform attenuation from center to edge.Ease In1000Rounded top & steep edges: Holds maximum strength across a wide core before dropping off sharply.Ease Out0100Sharp central peak & soft edges: Concentrates deformation at the exact center with a wide, gentle feathering.Note: In the Grab tab, the curve preview also updates dynamically when you adjust Stiffness, giving you immediate visual feedback on how rigid or elastic the pull will feel.[MEDIA PLACEHOLDER: Falloff Profiles Comparison (Screenshots / GIF)]
-Insert screenshots of the 4 curve presets (Smooth, Linear, Ease In, Ease Out) inside the Numeric panel:| Smooth (`0 / 0`) | Linear (`50 / 50`) | Ease In (`100 / 0`) | Ease Out (`0 / 100`) |
+# 3A Retopology v1.0 (LightWave 3D Modeler Plugin)
+
+**3A Retopology v1.0** is an interactive retopology and sculpting plugin for **LightWave 3D Modeler (Windows 64-bit)**. Built to give artists tactile, predictable control over mesh deformation and topology relaxation, v1.0 introduces independent **Grab** and **Smooth** brushes powered by real-time customizable falloff curves.
+
+<!-- [MEDIA PLACEHOLDER: Main v1.0 Banner / Overview GIF] -->
+<!-- Replace the link below with a showcase GIF or hero image of 3A Retopology v1.0 in action inside LightWave Modeler: -->
+![3A Retopology v1.0 Overview](images/overview_v1.0.gif)
+
+---
+
+## 📋 Table of Contents
+- [Installation](#-installation)
+- [Key Features in v1.0](#-key-features-in-v10)
+- [Tools & Controls Guide](#-tools--controls-guide)
+  - [Falloff Profiles & Curve Display](#1-falloff-profiles--curve-display)
+  - [Grab Tab (Deformation)](#2-grab-tab-deformation)
+  - [Smooth Tab (Relaxation)](#3-smooth-tab-relaxation)
+- [Keyboard & Mouse Shortcuts](#-keyboard--mouse-shortcuts)
+- [Pro Tips & Workflow Tricks](#-pro-tips--workflow-tricks)
+- [Version 1.0 Release Notes](#-version-10-release-notes)
+
+---
+
+## 💻 Installation
+
+1. Download **`3A_Retopology_v1.0.zip`** from the [Releases](../../releases) page.
+2. Extract the `.p` plugin file (compiled for **Windows 64-bit**) into your LightWave 3D plugins directory.
+3. Open **LightWave Modeler**.
+4. Go to **Utilities > Plugins > Add Plugins** (or press `Alt + F11`) and select the extracted `.p` file.
+5. Activate the tool and press **`n`** to open the **Numeric** panel and access all brush controls.
+
+<!-- [MEDIA PLACEHOLDER: Installation & Numeric Panel Overview] -->
+![Numeric Panel Overview](images/numeric_panel_v1.0.png)
+
+---
+
+## ✨ Key Features in v1.0
+
+- **Independent Brush Memory:** The **Grab** and **Smooth** tabs store their own falloff curves and settings separately, allowing instant switching without losing your custom brush setup.
+- **Crisp Real-Time Curve Preview:** Built with LightWave SDK's native XPanels `dThumbnail` control, the preview box renders clean, artifact-free falloff curves in real time as you adjust sliders or switch presets.
+- **Dual-Slope Curve Shaping:** Sculpt both the outer edge (**Edge Slope**) and the core (**Center Slope**) of your brush influence independently.
+
+---
+
+## 🛠️ Tools & Controls Guide
+
+### 1. Falloff Profiles & Curve Display
+
+Both **Grab** and **Smooth** tabs include four preset falloff profiles and two slope sliders. Both brushes initialize in **Smooth** mode by default.
+
+- **Edge Slope:** Adjusts the steepness of the curve near the outer perimeter of the brush.
+- **Center Slope:** Adjusts the steepness of the curve near the center peak of the brush.
+
+| Preset Profile | Edge Slope | Center Slope | Visual Shape & Mesh Behavior |
+| :--- | :---: | :---: | :--- |
+| **Smooth** *(Default)* | `0` | `0` | **Bell-shaped curve:** Smooth top and soft edges for organic, natural blending. |
+| **Linear** | `50` | `50` | **Straight-sided triangle:** Constant, uniform attenuation from center to edge. |
+| **Ease In** | `100` | `0` | **Rounded top, steep edges:** Strong, broad core influence with a sharp drop-off at the border. |
+| **Ease Out** | `0` | `100` | **Sharp central peak, soft edges:** Pinpoint center pull with wide, gentle peripheral feathering. |
+
+> **Note:** Moving either slider immediately updates the curve preview box and dynamically recalculates brush falloff on the mesh. In the **Grab** tab, the curve graph also visually reflects changes made to **Stiffness**.
+
+<!-- [MEDIA PLACEHOLDER: 4 Falloff Profiles Comparison] -->
+<!-- Insert a 4-panel comparison image or GIF showing Smooth, Linear, Ease In, and Ease Out curves: -->
+| Smooth (`0 / 0`) | Linear (`50 / 50`) | Ease In (`100 / 0`) | Ease Out (`0 / 100`) |
 | :---: | :---: | :---: | :---: |
-| ![Smooth](assets/images/curve_smooth.png) | ![Linear](assets/images/curve_linear.png) | ![Ease In](assets/images/curve_ease_in.png) | ![Ease Out](assets/images/curve_ease_out.png) |
-2. Grab Tab (Deformation)The Grab tab lets you pull, slide, and twist vertices using the active falloff curve. Controls are neatly arranged in three rows separated by horizontal dividers in the Numeric window:ControlLeft OptionRight OptionDescriptionBrush ResizingResetRetainResets the brush radius on each new stroke or retains your custom resized radius.OperationMoveTwistTranslates/pulls vertices along your cursor movement or rotates/twists them around the brush center.Falloff ModeGlobalSurfaceEvaluates falloff in 3D spherical space (Global) or strictly along connected mesh topology (Surface).[MEDIA PLACEHOLDER: Grab Tab UI & Move/Twist Demo GIF]![Grab Tab Layout](assets/images/grab_tab_ui.png)
-![Grab Move vs Twist Demo](assets/media/grab_action_demo.gif)
-3. Smooth Tab (Relaxation)The Smooth tab relaxes uneven polygons and evenly redistributes vertex spacing across your retopology mesh while respecting the active Edge Slope and Center Slope curve.[MEDIA PLACEHOLDER: Smooth Tab UI & Topology Relaxation Video/GIF]
-Tip: On GitHub, you can also drag and drop an .mp4 video directly into this section!![Smooth Tab Layout](assets/images/smooth_tab_ui.png)
-![Smooth Brush Demo](assets/media/smooth_action_demo.gif)
-⌨️ Keyboard & Mouse ShortcutsSpeed up your sculpting and retopology workflow inside LightWave Modeler using standard interactive brush and viewport shortcuts:ActionShortcut / InputDescriptionOpen / Close Numeric PanelnToggles the 3A Retopology settings window to switch tabs or edit curves.Resize Brush RadiusRight-Click + Drag (RMB)Interactively adjusts the brush radius directly in the viewport before stroking.Apply Brush StrokeLeft-Click + Drag (LMB)Deforms (Grab) or relaxes (Smooth) vertices under the brush cursor.Drop / Commit ToolSpacebar or EnterCommits the current mesh edits and deactivates the tool.Undo Last StrokeCtrl + ZReverts the previous brush stroke step-by-step.Toggle Wireframe / ShadeCtrl + 1 to Ctrl + 8Quickly switch viewport shading modes to inspect edge flow while smoothing.[MEDIA PLACEHOLDER: Interactive Brush Resizing & Viewport Workflow GIF]![Viewport Shortcuts Demo](assets/media/viewport_shortcuts_demo.gif)
-💡 Pro Tips & Workflow TricksMaster the curve engine and brush settings with these practical techniques:Prevent Adjacent Fingers or Lips from Sticking (Surface vs. Global)When working on tight areas like fingers, eyelids, or lips, switch Falloff Mode to Surface. Even if two surfaces are physically close in 3D space, Surface mode ensures your brush only affects vertices connected along the topology, preventing accidental pulling of neighboring geometry.Pin-Point Vertex Tweaking (Ease Out Profile)Set Edge Slope = 0 and Center Slope = 100 (Ease Out) when you need to nudge a single vertex or tight pole into place while gently blending surrounding edge loops without creating harsh creases.Broad Form Sculpting (Ease In Profile)Set Edge Slope = 100 and Center Slope = 0 (Ease In) to move large patches of retopology evenly—ideal for adjusting silhouettes or sliding entire edge strips across a reference mesh.Lock Your Custom Radius Across Strokes (Retain)Enable Brush Resizing: Retain in the Grab tab when doing repetitive detail passes at a specific scale so your brush radius never resets between clicks.Fixing Pinched Poles with Twist + SmoothIf a topology star/pole looks pinched or misaligned, use Operation: Twist with a Smooth curve (0 / 0) to gently rotate the vertex ring into alignment, then switch to the Smooth tab to equalize edge lengths.Asymmetric Hybrid CurvesYou are not limited to the four presets! Try setting Edge Slope = 75 and Center Slope = 25 to create a custom "plateau" falloff that holds form strongly in the middle while maintaining a soft, feathered transition at the outer boundary.[MEDIA PLACEHOLDER: Pro Tips Visual Examples (Surface Falloff / Twist & Smooth Trick)]![Pro Tips Comparison](assets/media/pro_tips_showcase.gif)
-🚀 Version 1.0 Release Notes3A Retopology v1.0 marks the first official, production-ready release for LightWave 3D Modeler (Windows 64-bit):Native XPanels Curve Renderer: Rebuilt the curve preview display using LightWave SDK's dThumbnail control, delivering a solid gray background and crisp light-gray curve plotting without pixel dithering artifacts.Full Profile & Slope Integration: Added Edge Slope and Center Slope controls alongside the Smooth, Linear, Ease In, and Ease Out presets across both Grab and Smooth tabs, with live Stiffness feedback in Grab.Clean Numeric Panel Layout: Organized Grab controls into three aligned, divider-separated rows (Brush Resizing, Operation, and Falloff Mode) for rapid visual scanning.
+| ![Smooth](images/curve_smooth.png) | ![Linear](images/curve_linear.png) | ![Ease In](images/curve_ease_in.png) | ![Ease Out](images/curve_ease_out.png) |
+
+---
+
+### 2. Grab Tab (Deformation)
+
+The **Grab** tab is designed for directional pushing, pulling, and twisting of mesh vertices along the surface or screen plane. Its controls are organized into three clean horizontal rows separated by dividers:
+
+| Control Group | Left Option | Right Option | Function |
+| :--- | :---: | :---: | :--- |
+| **Brush Resizing** | **Reset** | **Retain** | Resets the brush radius to default or retains your custom radius across sessions. |
+| **Operation** | **Move** | **Twist** | **Move** translates geometry smoothly; **Twist** rotates vertices around the brush center. |
+| **Falloff Mode** | **Global** | **Surface** | **Global** affects all vertices inside the 3D sphere; **Surface** respects mesh connectivity (geodesic distance). |
+
+- **Stiffness:** Controls the rigidity of the grab deformation and updates the curve preview in real time.
+
+<!-- [MEDIA PLACEHOLDER: Grab Tab - Move vs Twist & Global vs Surface GIF] -->
+![Grab Deformation Demo](images/grab_demo.gif)
+
+---
+
+### 3. Smooth Tab (Relaxation)
+
+The **Smooth** tab relaxes uneven polygon spacing while preserving underlying surface volume—ideal for cleaning up retopologized loops and organic meshes.
+
+- **Independent Curve Settings:** Uses its own dedicated **Edge Slope**, **Center Slope**, and preset selection independently from the **Grab** tab.
+
+<!-- [MEDIA PLACEHOLDER: Smooth Tab Topology Relaxation GIF] -->
+![Smooth Relaxation Demo](images/smooth_demo.gif)
+
+---
+
+## ⌨️ Keyboard & Mouse Shortcuts
+
+Speed up your sculpting and retopology workflow inside LightWave Modeler using standard interactive viewport shortcuts alongside the Numeric panel:
+
+| Action | Shortcut / Input | Description |
+| :--- | :--- | :--- |
+| **Resize Brush Radius** | `Right-Click + Drag` *(RMB)* | Drag horizontally in any viewport to interactively scale the brush radius on the fly. |
+| **Apply Brush Stroke** | `Left-Click + Drag` *(LMB)* | Deform (**Grab**) or relax (**Smooth**) vertices under the brush cursor. |
+| **Open / Toggle Numeric Panel** | `n` | Opens or closes the Numeric panel where all v1.0 tabs, sliders, and curve previews live. |
+| **Undo Last Stroke** | `Ctrl + Z` *(or `u`)* | Reverts the previous brush stroke cleanly. |
+| **Drop / Deactivate Tool** | `Spacebar` *(or `Enter`)* | Commits your changes and exits the active tool. |
+| **Toggle Wireframe / Shade** | `Ctrl + 1` to `Ctrl + 7` | Quickly switch viewport shading modes to inspect edge flow while smoothing. |
+
+<!-- [MEDIA PLACEHOLDER: Viewport Shortcuts & Brush Resizing GIF] -->
+![Interactive Brush Resizing](images/shortcuts_resize.gif)
+
+---
+
+## 💡 Pro Tips & Workflow Tricks
+
+1. **Prevent Thin-Mesh Bleed with `Surface` Falloff:**
+   When sculpting around eyelids, lips, fingers, or cloth folds, switch **Falloff Mode** from **Global** to **Surface**. *Global* uses a 3D spherical radius and can accidentally pull the opposite side of thin geometry, whereas *Surface* travels strictly along connected edges.
+2. **Fix Pinched Poles Using `Twist` + `Smooth`:**
+   If you encounter a star/pole vertex where edges spiral awkwardly, switch **Operation** to **Twist** in the **Grab** tab to gently counter-rotate the vertices into alignment, then switch to the **Smooth** tab with a **Smooth (`0 / 0`)** curve to equalize quad spacing.
+3. **Create Custom Hybrid Curves:**
+   You don't have to stick strictly to the four presets. Start from **Ease In (`100 / 0`)** and dial **Center Slope** up to `35`–`45` to build a plateau-style curve—great for moving broad facial planes or armor plates without distorting border loops.
+4. **Lock Your Preferred Brush Size:**
+   Set **Brush Resizing** to **Retain** when working on consistent detail passes so switching between tools or dropping the plugin doesn't reset your carefully tuned brush radius.
+5. **Use `Ease Out` for Micro-Creases:**
+   Set the profile to **Ease Out (`0 / 100`)** when tweaking sharp vertex peaks or corner junctions; the concentrated center pull moves the target vertex while barely disturbing neighboring edge loops.
+
+<!-- [MEDIA PLACEHOLDER: Pro Workflow Trick Demonstration GIF] -->
+![Pro Workflow Trick](images/pro_tips_workflow.gif)
+
+---
+
+## 📦 Version 1.0 Release Notes
+
+- **Official v1.0 Milestone:** Promoted from v0.72 after full numerical verification and visual testing in LightWave 3D Modeler (Windows 64-bit).
+- **Native XPanels Curve Rendering:** Replaced legacy drawing routines with LightWave SDK's `dThumbnail` pixel-drawing control for crisp, solid light-gray curves over a clean uniform background (eliminating stippling/dithering artifacts).
+- **Refined Grab UI Layout:** Grouped **Brush Resizing**, **Operation**, and **Falloff Mode** into three side-by-side button rows separated by clean horizontal dividers.
