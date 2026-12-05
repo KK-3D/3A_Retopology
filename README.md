@@ -32,7 +32,7 @@
 5. Activate the tool and press **`n`** to open the **Numeric** panel and access all brush controls.
 
 <!-- [MEDIA PLACEHOLDER: Installation & Numeric Panel Overview] -->
-![Numeric Panel Overview](images/numeric_panel_v1.0.png)
+<img width="309" height="638" alt="Captura de ecrã 2026-12-05 080437" src="https://github.com/user-attachments/assets/39774641-09e3-4e5c-95e1-4b4de375db20" />
 
 ---
 
