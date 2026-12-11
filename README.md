@@ -6,7 +6,7 @@
 
 <!-- [MEDIA PLACEHOLDER: Main v1.0 Banner / Overview GIF] -->
 <!-- Replace the link below with a showcase GIF or hero image of 3A Retopology v1.0 in action inside LightWave Modeler: -->
-![3A Retopology v1.0 Overview](images/overview_v1.0.gif)
+![3A Retopology v1.0 Overview](images/overview.gif)
 
 ---
 
