@@ -12,7 +12,7 @@
 
 ## 📋 Table of Contents
 - [Installation](#-installation)
-- [Key Features in v1.0](#-key-features-in-Retopology)
+- [Key Features in v1.0](#-key-features-in-3A_Retopology)
 - [Tools & Controls Guide](#-tools--controls-guide)
   - [Falloff Profiles & Curve Display](#1-falloff-profiles--curve-display)
   - [Grab Tab (Deformation)](#2-grab-tab-deformation)
