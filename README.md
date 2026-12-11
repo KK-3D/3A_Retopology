@@ -1,6 +1,6 @@
 # 3A Retopology v1.5 (LightWave 3D Modeler Plugin)
 
-**3A Retopology v1.0** is an interactive retopology and sculpting plugin for **LightWave 3D Modeler (Windows 64-bit)**. Built to give artists tactile, predictable control over mesh deformation and topology relaxation, v1.0 introduces independent **Grab** and **Smooth** brushes powered by real-time customizable falloff curves.
+**3A Retopology** is an interactive retopology and sculpting plugin for **LightWave 3D Modeler (Windows 64-bit)**. Built to give artists tactile, predictable control over mesh deformation and topology relaxation, v1.0 introduces independent **Grab** and **Smooth** brushes powered by real-time customizable falloff curves.
 
 <img width="1838" height="789" alt="Captura de ecrã 2026-12-11 145053" src="https://github.com/user-attachments/assets/52500693-0866-465b-8e68-5da157677c18" />
 
