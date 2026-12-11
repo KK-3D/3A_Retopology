@@ -12,14 +12,14 @@
 
 ## 📋 Table of Contents
 - [Installation](#-installation)
-- [Key Features in v1.0](#-key-features-in-3A_Retopology)
+- [Key Features in v1.0](#-key-features)
 - [Tools & Controls Guide](#-tools--controls-guide)
   - [Falloff Profiles & Curve Display](#1-falloff-profiles--curve-display)
   - [Grab Tab (Deformation)](#2-grab-tab-deformation)
   - [Smooth Tab (Relaxation)](#3-smooth-tab-relaxation)
 - [Keyboard & Mouse Shortcuts](#-keyboard--mouse-shortcuts)
 - [Pro Tips & Workflow Tricks](#-pro-tips--workflow-tricks)
-- [Version 1.0 Release Notes](#-version-10-release-notes)
+- [Version 1.5 Release Notes](#-version-1.5-release-notes)
 
 ---
 
@@ -36,7 +36,7 @@
 
 ---
 
-## ✨ Key Features in v1.0
+## ✨ Key Features
 
 - **Independent Brush Memory:** The **Grab** and **Smooth** tabs store their own falloff curves and settings separately, allowing instant switching without losing your custom brush setup.
 - **Crisp Real-Time Curve Preview:** Built with LightWave SDK's native XPanels `dThumbnail` control, the preview box renders clean, artifact-free falloff curves in real time as you adjust sliders or switch presets.
