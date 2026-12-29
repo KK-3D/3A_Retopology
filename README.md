@@ -23,6 +23,8 @@
 3. Open a working copy of your object. For manual setup, put the reference mesh in a background layer and select an empty foreground layer for the new polygons. Make both layers active in their respective roles.
 4. Activate **3A_Retopology** and open Modeler's **Numeric** panel. Use **Mode** to choose the active tool. The **Draw**, **Grab**, **Smooth**, and **Layer** tabs contain settings. Selecting a tab and selecting a mode are separate actions.
 
+<img width="310" height="790" alt="Captura de ecrã 2026-12-11 145616" src="https://github.com/user-attachments/assets/de2425ae-8e23-431b-b266-c4b943ad5638" />
+
 **Automatic setup in Pen.** If the original mesh is in Modeler layer 1, select that layer alone as foreground and clear the background selection. When you first click in Pen, the tool can prepare the layers. With an empty layer 2, it copies the reference there, checks point and polygon counts, clears the original from layer 1, and selects layer 2 as background. The first click can therefore prepare the object before you draw a stroke. If layer 2 already contains unrelated work, use manual setup.
 
 ## Build your first patch
@@ -32,6 +34,8 @@
 3. Press **Left Arrow** for **Edit**. Drag a point with the left mouse button to adjust the outline. Right-drag an exposed edge to grow the patch by one face.
 4. Press **Up Arrow** for **Smooth**. Enable **Fix Open Edges** and brush the interior to even out the spacing while preserving the outline.
 5. Drop the tool, inspect the foreground mesh on its own, and save the object in Modeler.
+
+<img width="1838" height="789" alt="Captura de ecrã 2026-12-11 145053" src="https://github.com/user-attachments/assets/52500693-0866-465b-8e68-5da157677c18" />
 
 Throughout this guide, **LMB**, **RMB**, and **MMB** mean the left, right, and middle mouse buttons. A wheel gesture means scrolling. An MMB gesture means pressing the wheel or middle button.
 
