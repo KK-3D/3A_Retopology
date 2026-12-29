@@ -52,9 +52,6 @@ Use Mosaic where the placement of each corner matters, such as the transition be
 Click the reference to place the first guide point, then click farther along the intended flow. The second point establishes the first span. Continue clicking to extend the strip. Drag an existing guide point to reposition it while the line is active. Right-click away from the guide to finish it. Between point edits, **Enter** also finishes the active line. During a handle drag, **Esc** reverts that handle edit. Between drags, Esc finishes the line, so use **Undo** to reverse an earlier change.
 
 
-<img width="1778" height="927" alt="Draw Line" src="https://github.com/user-attachments/assets/1a1d9053-fd74-4e5b-b93d-cd991bf0120a" />
-
-
 
 | Control | What it changes |
 | --- | --- |
@@ -64,6 +61,8 @@ Click the reference to place the first guide point, then click farther along the
 | Auto Loop | Builds closed cross-sections through the reference and connects successive rings. Place the guide along a tubular form, such as a forearm. Segment controls the circumference and Divisions controls the spacing along its length. |
 
 For example, choose **Auto Loop**, set **Segment** to **12** and **Divisions** to **2**, then place two guide points along a cylindrical reference. Where both cross-sections resolve, the span contains two bands of twelve quads. Drag a guide point before finishing to change where the rings pass through the reference.
+
+<img width="1778" height="927" alt="Draw Line" src="https://github.com/user-attachments/assets/1a1d9053-fd74-4e5b-b93d-cd991bf0120a" />
 
 ## Pen
 
