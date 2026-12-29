@@ -1,137 +1,168 @@
-# 3A Retopology v1.5 (LightWave 3D Modeler Plugin)
+# 3A_Retopology
 
-**3A Retopology** is an interactive retopology and sculpting plugin for **LightWave 3D Modeler (Windows 64-bit)**. Built to give artists tactile, predictable control over mesh deformation and topology relaxation, v1.0 introduces independent **Grab** and **Smooth** brushes powered by real-time customizable falloff curves.
+3A_Retopology is an interactive retopology tool for LightWave Modeler on Windows. Keep the original model in the background as a reference and build a new polygon mesh over its surface. Place individual faces with **Mosaic**, lay out strips or rings with **Line**, sketch a network with **Pen**, then refine the result with **Edit**, **Grab**, and **Smooth**.
 
-<img width="1838" height="789" alt="Captura de ecrã 2026-12-11 145053" src="https://github.com/user-attachments/assets/52500693-0866-465b-8e68-5da157677c18" />
+## Contents
 
-<!-- [MEDIA PLACEHOLDER: Main v1.0 Banner / Overview GIF] -->
-<!-- Replace the link below with a showcase GIF or hero image of 3A Retopology v1.0 in action inside LightWave Modeler: -->
-![3A Retopology v1.0 Overview](images/overview.gif)
+- [Installation and setup](#installation-and-setup)
+- [Build your first patch](#build-your-first-patch)
+- [Draw](#draw)
+- [Pen](#pen)
+- [Edit](#edit)
+- [Grab and Smooth](#grab-and-smooth)
+- [Symmetry](#symmetry)
+- [Layers](#layers)
+- [Placement and display](#placement-and-display)
+- [Keyboard and history](#keyboard-and-history)
+- [Troubleshooting](#troubleshooting)
 
----
+## Installation and setup
 
-## 📋 Table of Contents
-- [Installation](#-installation)
-- [Key Features in v1.0](#-key-features)
-- [Tools & Controls Guide](#-tools--controls-guide)
-  - [Falloff Profiles & Curve Display](#1-falloff-profiles--curve-display)
-  - [Grab Tab (Deformation)](#2-grab-tab-deformation)
-  - [Smooth Tab (Relaxation)](#3-smooth-tab-relaxation)
-- [Keyboard & Mouse Shortcuts](#-keyboard--mouse-shortcuts)
-- [Pro Tips & Workflow Tricks](#-pro-tips--workflow-tricks)
-- [Version 1.5 Release Notes](#-version-1.5-release-notes)
+1. Extract the plugin archive to a permanent folder. In Modeler, use **Add Plug-ins** and select **3A_Retopology.p**.
+2. Open **Edit Menu Layout**, search for **3A_Retopology**, and add the command to a menu of your choice.
+3. Open a working copy of your object. For manual setup, put the reference mesh in a background layer and select an empty foreground layer for the new polygons. Make both layers active in their respective roles.
+4. Activate **3A_Retopology** and open Modeler's **Numeric** panel. Use **Mode** to choose the active tool. The **Draw**, **Grab**, **Smooth**, and **Layer** tabs contain settings. Selecting a tab and selecting a mode are separate actions.
 
----
+**Automatic setup in Pen.** If the original mesh is in Modeler layer 1, select that layer alone as foreground and clear the background selection. When you first click in Pen, the tool can prepare the layers. With an empty layer 2, it copies the reference there, checks point and polygon counts, clears the original from layer 1, and selects layer 2 as background. The first click can therefore prepare the object before you draw a stroke. If layer 2 already contains unrelated work, use manual setup.
 
-## 💻 Installation
+## Build your first patch
 
-1. Download **`3A_Retopology_v1.0.zip`** from the [Releases](../../releases) page.
-2. Extract the `.p` plugin file (compiled for **Windows 64-bit**) into your LightWave 3D plugins directory.
-3. Open **LightWave Modeler**.
-4. Go to **Utilities > Plugins > Add Plugins** (or press `Alt + F11`) and select the extracted `.p` file.
-5. Activate the tool and press **`n`** to open the **Numeric** panel and access all brush controls.
+1. Choose **Mode → Draw**, then **Draw → Mosaic**. In a shaded viewport, click four distinct positions around a small patch of the reference, following the perimeter in order. The fourth click creates a quad.
+2. Start the next face on an existing corner. Follow the guide and snap back to the existing mesh to share a boundary. To finish a triangle, place three corners and press **Enter**.
+3. Press **Left Arrow** for **Edit**. Drag a point with the left mouse button to adjust the outline. Right-drag an exposed edge to grow the patch by one face.
+4. Press **Up Arrow** for **Smooth**. Enable **Fix Open Edges** and brush the interior to even out the spacing while preserving the outline.
+5. Drop the tool, inspect the foreground mesh on its own, and save the object in Modeler.
 
-<!-- [MEDIA PLACEHOLDER: Installation & Numeric Panel Overview] -->
+Throughout this guide, **LMB**, **RMB**, and **MMB** mean the left, right, and middle mouse buttons. A wheel gesture means scrolling. An MMB gesture means pressing the wheel or middle button.
 
-<img width="310" height="790" alt="Captura de ecrã 2026-12-11 145616" src="https://github.com/user-attachments/assets/de2425ae-8e23-431b-b266-c4b943ad5638" />
+## Draw
 
----
+### Mosaic
 
-## ✨ Key Features
+Use Mosaic where the placement of each corner matters, such as the transition between a cheek and a nose. Click around the perimeter without crossing the sides. Four valid corners complete a quad automatically. For a triangle, press **Enter** after the third corner or click the first corner again. **Esc** clears an unfinished construction. Once topology exists, start from a snap target on that topology. The tool can complete corners from existing connected edges, so watch the preview before adding another point.
 
-- **Independent Brush Memory:** The **Grab** and **Smooth** tabs store their own falloff curves and settings separately, allowing instant switching without losing your custom brush setup.
-- **Crisp Real-Time Curve Preview:** Built with LightWave SDK's native XPanels `dThumbnail` control, the preview box renders clean, artifact-free falloff curves in real time as you adjust sliders or switch presets.
-- **Dual-Slope Curve Shaping:** Sculpt both the outer edge (**Edge Slope**) and the core (**Center Slope**) of your brush influence independently.
+**Slice existing faces.** Finish the current face first. Hold **Shift** and click with **LMB** to place slice points across the patch. Inspect the preview and release **Shift** to apply the cut. Press **Esc** before releasing Shift to discard the pending slice. Use this for a cut you place by hand. For parallel cuts following a quad strip, use Edit's loop-cut gesture.
 
----
+### Line
 
-## 🛠️ Tools & Controls Guide
+Click the reference to place the first guide point, then click farther along the intended flow. The second point establishes the first span. Continue clicking to extend the strip. Drag an existing guide point to reposition it while the line is active. Right-click away from the guide to finish it. Between point edits, **Enter** also finishes the active line. During a handle drag, **Esc** reverts that handle edit. Between drags, Esc finishes the line, so use **Undo** to reverse an earlier change.
 
-### 1. Falloff Profiles & Curve Display
+| Control | What it changes |
+| --- | --- |
+| Alignment | **Center** distributes an open strip across both sides of the guide. **Right** and **Left** place it on the corresponding side relative to the drawing direction and surface normal. The length of the first span establishes the width of an open strip. |
+| Segment | Number of faces across an open row or around a closed ring. Scroll to change it while drawing. The range is 1–128 for open strips and 3–128 for rings. |
+| Divisions | Number of steps along each span between consecutive guide points. Increase it to add rows without adding guide points. Use **Shift + wheel** or enter a value from 1–128. |
+| Auto Loop | Builds closed cross-sections through the reference and connects successive rings. Place the guide along a tubular form, such as a forearm. Segment controls the circumference and Divisions controls the spacing along its length. |
 
-Both **Grab** and **Smooth** tabs include four preset falloff profiles and two slope sliders. Both brushes initialize in **Smooth** mode by default.
+For example, choose **Auto Loop**, set **Segment** to **12** and **Divisions** to **2**, then place two guide points along a cylindrical reference. Where both cross-sections resolve, the span contains two bands of twelve quads. Drag a guide point before finishing to change where the rings pass through the reference.
 
-- **Edge Slope:** Adjusts the steepness of the curve near the outer perimeter of the brush.
-- **Center Slope:** Adjusts the steepness of the curve near the center peak of the brush.
+## Pen
 
-| Preset Profile | Edge Slope | Center Slope | Visual Shape & Mesh Behavior |
-| :--- | :---: | :---: | :--- |
-| **Smooth** *(Default)* | `0` | `0` | **Bell-shaped curve:** Smooth top and soft edges for organic, natural blending. |
-| **Linear** | `50` | `50` | **Straight-sided triangle:** Constant, uniform attenuation from center to edge. |
-| **Ease In** | `100` | `0` | **Rounded top, steep edges:** Strong, broad core influence with a sharp drop-off at the border. |
-| **Ease Out** | `0` | `100` | **Sharp central peak, soft edges:** Pinpoint center pull with wide, gentle peripheral feathering. |
+Hold **LMB** and draw directly on the reference. Release to end one stroke. Draw intersecting strokes in the same operation to define bounded regions for the new faces. For a first test, draw two roughly parallel strokes and cross both with two more strokes. Let the ends extend past the crossings so the central region is clearly enclosed.
 
-> **Note:** Moving either slider immediately updates the curve preview box and dynamically recalculates brush falloff on the mesh. In the **Grab** tab, the curve graph also visually reflects changes made to **Stiffness**.
+- **Pen Stabilizer** smooths the sampled path. Increase it for long, steady curves. Reduce it for abrupt turns. The range is 0–100 and the initial setting is 50.
+- **RMB near a stroke** removes the nearest eligible stroke in the current operation. Aim at the stroke itself.
+- **RMB away from the strokes** finishes the group and starts a separate operation. Later strokes can then form another patch independently.
+- **Shift + LMB** applies the smoothing brush to existing topology while you remain in Pen.
 
-<!-- [MEDIA PLACEHOLDER: 4 Falloff Profiles Comparison] -->
-<!-- Insert a 4-panel comparison image or GIF showing Smooth, Linear, Ease In, and Ease Out curves: -->
-| Smooth (`0 / 0`) | Linear (`50 / 50`) | Ease In (`100 / 0`) | Ease Out (`0 / 100`) |
-| :---: | :---: | :---: | :---: |
-| ![Smooth](images/curve_smooth.png) | ![Linear](images/curve_linear.png) | ![Ease In](images/curve_ease_in.png) | ![Ease Out](images/curve_ease_out.png) |
+## Edit
 
----
+Select **Edit** in Mode or press **Left Arrow**. Aim near a vertex to manipulate that point, or near the middle of an edge to manipulate the edge.
 
-### 2. Grab Tab (Deformation)
+| Gesture | Action | How to use it |
+| --- | --- | --- |
+| LMB drag | Move point or edge | Pull a corner to reshape the faces sharing it. Drag the middle of an edge to move its endpoints together. |
+| RMB drag | Extend point or edge | Start on the component and drag onto the reference. Use an exposed edge to extend the patch outward. |
+| Shift + RMB drag | Extrude row | Start on an edge of a connected row and pull out a new row. Check the highlighted extent before releasing. |
+| Ctrl + RMB click | Smart Bridge | Click a boundary edge of the opening. The tool traces the rim and attempts to fill it. A three-sided opening yields a triangle. An odd-sided opening can require a triangular transition. |
+| Ctrl + RMB drag | Grow curved strip | Start at an eligible edge and drag along the reference. Movement changes the gesture from a bridge click into a strip that follows the drag path. |
+| Ctrl + LMB click or drag | Erase faces | Click one face or sweep across several faces to remove them. Use this to reopen a patch before rebuilding its flow. |
+| MMB drag | Slide existing loop | Start on an edge and move the loop along the adjacent topology. The surrounding faces determine the available slide path. |
+| Shift + MMB | Insert loop cuts | Start on an edge in a quad strip. Release MMB, move to position the preview, and scroll to change the cut count. Hold **Ctrl** for centred placement. Click **LMB** to confirm. |
+| Ctrl + MMB | Dissolve loop | Start on an existing loop to remove the loop and merge eligible neighbouring faces. Use it to reduce density while keeping the surrounding surface. |
+| Shift + LMB drag | Smooth locally | Brush across uneven points without leaving Edit. The Smooth settings determine the result. |
 
-The **Grab** tab is designed for directional pushing, pulling, and twisting of mesh vertices along the surface or screen plane. Its controls are organized into three clean horizontal rows separated by dividers:
+## Grab and Smooth
 
-| Control Group | Left Option | Right Option | Function |
-| :--- | :---: | :---: | :--- |
-| **Brush Resizing** | **Reset** | **Retain** | Resets the brush radius to default or retains your custom radius across sessions. |
-| **Operation** | **Move** | **Twist** | **Move** translates geometry smoothly; **Twist** rotates vertices around the brush center. |
-| **Falloff Mode** | **Global** | **Surface** | **Global** affects all vertices inside the 3D sphere; **Surface** respects mesh connectivity (geodesic distance). |
+Use **Grab** to redirect existing edge flow over the reference. Use **Smooth** to redistribute the points after drawing or editing. In either mode, drag with **LMB**, scroll to resize the brush, or use **Shift + RMB drag** to change strength. The yellow circle shows the footprint. **Shift + LMB** gives temporary access to Smooth in Pen, Edit, and Grab.
 
-- **Stiffness:** Controls the rigidity of the grab deformation and updates the curve preview in real time.
+### Controls shared by both brushes
 
-<!-- [MEDIA PLACEHOLDER: Grab Tab - Move vs Twist & Global vs Surface GIF] -->
-![Grab Deformation Demo](images/grab_demo.gif)
+| Control | Effect |
+| --- | --- |
+| Brush Radius | Sets the footprint in model units. Grab and Smooth share the radius, initially **100 mm**. Use the wheel for relative changes or type a distance for a repeatable size. |
+| Strength | Scales each brush's effect from 0–200. Smooth starts at 50 and Grab at 100. Lower it when a single pass moves the points too far. |
+| Brush Resizing | The panel offers **Reset** and **Retain** for each brush. The tool stores the selection, but its radius calculation does not apply a different resizing rule for these choices. Use Brush Radius or the wheel for a predictable adjustment. |
+| Falloff Mode | **Global** measures straight-line distance from the brush centre. **Surface** measures distance along connected mesh edges. Choose Surface when two nearby sheets should respond separately. |
+| Preset | **Linear**, **Ease In**, **Ease Out**, **Smooth**, and **Custom** shape how influence changes from centre to rim. Check the curve preview when choosing a profile. |
+| Center Slope / Edge Slope | Adjust the profile near the centre or the perimeter respectively, from 0–100. Use these to tune the transition between points that move strongly and points that barely move. |
+| Curve preview | Displays the influence profile for the current brush. In Grab, the graph also reflects Stiffness. |
 
----
+### Grab controls
 
-### 3. Smooth Tab (Relaxation)
+- **Operation → Move** displaces the affected points in the drag direction. Start near the middle of a patch to shift several rows together.
+- **Operation → Twist** rotates affected points around the brush centre and view axis. Drag horizontally to control the direction and amount of rotation.
+- **Maintain Surf Detail** filters out the component of movement along the local reference normal before projecting the result onto the surface. Enable it when moving points along a curved feature.
+- **Stiffness** changes how strongly the partially influenced points follow the centre. Raise it for a firmer patch or lower it for a softer transition. The initial value is 60.
+- **Fix Points Out of Range** holds points beyond the footprint in place. Turn it off to let the immediately adjacent points inherit some movement from their neighbours.
 
-The **Smooth** tab relaxes uneven polygon spacing while preserving underlying surface volume—ideal for cleaning up retopologized loops and organic meshes.
+### Smooth controls
 
-- **Independent Curve Settings:** Uses its own dedicated **Edge Slope**, **Center Slope**, and preset selection independently from the **Grab** tab.
+- **Fix Open Edges** pins points on open boundaries during smoothing. Enable it to protect a silhouette or the rim of an unfinished patch.
+- **Relax Polygons** gives connected neighbours equal weight when calculating a point's new position. With it disabled, closer neighbours carry more weight. The result is projected back onto the reference.
 
-<!-- [MEDIA PLACEHOLDER: Smooth Tab Topology Relaxation GIF] -->
-![Smooth Relaxation Demo](images/smooth_demo.gif)
+## Symmetry
 
----
+| Command | How it works |
+| --- | --- |
+| X Symmetry | Enable it and click the side of the object you want to edit. The first off-centre pick establishes the working side. The tool reflects supported edits across the object's X = 0 plane and locks the opposite side against direct editing. |
+| Weld Simmetry | The panel spells this **Weld Simmetry**. Enable it to snap eligible points to the centre plane and reuse nearby seam vertices as you build. Leave it off when the two sides need a split seam. |
+| Back Simmetry | With X Symmetry enabled, restores the saved working side and weld state. To establish a recoverable state, choose the working side and save the object. |
+| Mirror to Opposite X | Reflects existing eligible topology and strokes across the X plane. Use this after building one side. Use X Symmetry when you want subsequent edits to appear on both sides as you work. |
 
-## ⌨️ Keyboard & Mouse Shortcuts
+## Layers
 
-Speed up your sculpting and retopology workflow inside LightWave Modeler using standard interactive viewport shortcuts alongside the Numeric panel:
+**Add Layer** creates a retopology work layer, assigns the next ID and a distinct face colour, and activates it. **Layer ID** selects an existing work layer by number. These IDs organise retopology inside the tool. Modeler's foreground and background layers determine which mesh receives polygons and which supplies the reference.
 
-| Action | Shortcut / Input | Description |
-| :--- | :--- | :--- |
-| **Resize Brush Radius** | `Right-Click + Drag` *(RMB)* | Drag horizontally in any viewport to interactively scale the brush radius on the fly. |
-| **Apply Brush Stroke** | `Left-Click + Drag` *(LMB)* | Deform (**Grab**) or relax (**Smooth**) vertices under the brush cursor. |
-| **Open / Toggle Numeric Panel** | `n` | Opens or closes the Numeric panel where all v1.0 tabs, sliders, and curve previews live. |
-| **Undo Last Stroke** | `Ctrl + Z` *(or `u`)* | Reverts the previous brush stroke cleanly. |
-| **Drop / Deactivate Tool** | `Spacebar` *(or `Enter`)* | Commits your changes and exits the active tool. |
-| **Toggle Wireframe / Shade** | `Ctrl + 1` to `Ctrl + 7` | Quickly switch viewport shading modes to inspect edge flow while smoothing. |
+Use a separate ID for a patch you want to edit independently. Switching IDs finishes an active Line, clears temporary picks and restores the selected layer's colour and editing state. Finish an unfinished Mosaic face before switching. Change **Face Color** to identify a layer by a colour of your choice.
 
-<!-- [MEDIA PLACEHOLDER: Viewport Shortcuts & Brush Resizing GIF] -->
-![Interactive Brush Resizing](images/shortcuts_resize.gif)
+## Placement and display
 
----
+| Numeric panel control | Purpose |
+| --- | --- |
+| Snap Distance | Screen-space tolerance for acquiring nearby snap targets. Starts at 10 pixels. Increase it if an existing corner is hard to pick. Reduce it when closely spaced vertices compete for the same click. |
+| Offset | Lifts the retopology along the reference normals. The range is 0–10 mm, initially 2 mm. Use a small value to inspect the fit and increase it when the two surfaces visually overlap. |
+| No Depth | Changes depth testing for the topology overlay so occluded parts can be inspected. Front Face also affects what remains visible. |
+| Face Color / Transparency | Set the active retopology layer's face colour and adjust face transparency. Higher transparency reveals more of the reference beneath the patch. |
+| Point Color / Point Size | Set the colour and displayed size of vertex markers. Size ranges from 1–20. Larger markers help when locating a Line handle or Mosaic corner. |
+| Edge Color / Edge Size | Set the colour and thickness of retopology edges. Thickness ranges from 1–10. |
+| High Background | Despite its panel label, enabling this control hides the reference drawing in the viewport. Use it to inspect the new mesh in isolation. Disable it to see the reference again. |
+| Front Face | Uses front-surface visibility when drawing the overlay. Enable it to focus on the near side. Disable it when inspecting through the reference with No Depth. |
+| Wireframe | Shows reference mesh edges. This is independent of the retopology edge styling. |
+| Wireframe Color / Transparency | Set the colour and transparency of the reference wire overlay. These controls become available when Wireframe is enabled. At 100 transparency the wire disappears. |
+| Background Color / Transparency | Set the reference surface tint and transparency. Reduce transparency to see the silhouette more clearly. Increase it to inspect overlapping topology. |
 
-## 💡 Pro Tips & Workflow Tricks
+The three controls labelled **Transparency** apply separately to retopology faces, reference wires, and the reference surface. Use the neighbouring colour control to identify the correct one.
 
-1. **Prevent Thin-Mesh Bleed with `Surface` Falloff:**
-   When sculpting around eyelids, lips, fingers, or cloth folds, switch **Falloff Mode** from **Global** to **Surface**. *Global* uses a 3D spherical radius and can accidentally pull the opposite side of thin geometry, whereas *Surface* travels strictly along connected edges.
-2. **Fix Pinched Poles Using `Twist` + `Smooth`:**
-   If you encounter a star/pole vertex where edges spiral awkwardly, switch **Operation** to **Twist** in the **Grab** tab to gently counter-rotate the vertices into alignment, then switch to the **Smooth** tab with a **Smooth (`0 / 0`)** curve to equalize quad spacing.
-3. **Create Custom Hybrid Curves:**
-   You don't have to stick strictly to the four presets. Start from **Ease In (`100 / 0`)** and dial **Center Slope** up to `35`–`45` to build a plateau-style curve—great for moving broad facial planes or armor plates without distorting border loops.
-4. **Lock Your Preferred Brush Size:**
-   Set **Brush Resizing** to **Retain** when working on consistent detail passes so switching between tools or dropping the plugin doesn't reset your carefully tuned brush radius.
-5. **Use `Ease Out` for Micro-Creases:**
-   Set the profile to **Ease Out (`0 / 100`)** when tweaking sharp vertex peaks or corner junctions; the concentrated center pull moves the target vertex while barely disturbing neighboring edge loops.
+## Keyboard and history
 
-<!-- [MEDIA PLACEHOLDER: Pro Workflow Trick Demonstration GIF] -->
-![Pro Workflow Trick](images/pro_tips_workflow.gif)
+| Input | Result while the tool is active |
+| --- | --- |
+| Right Arrow | Switch to Draw. |
+| Left Arrow | Switch to Edit. |
+| Down Arrow | Switch to Grab. |
+| Up Arrow | Switch to Smooth. Choose Pen from the Mode menu. |
+| Enter / Esc | Context-sensitive confirmation or cancellation. See Mosaic and Line for their different behaviour. Esc can also cancel an active edge drag. |
+| Modeler Undo / Redo | Step through edits on the active work layer. While editing a Line, its guide points and subdivision changes have their own construction history. |
+| About | Open the plugin information panel. The command is also available in the Numeric panel's Actions menu where supported. |
 
----
+## Troubleshooting
 
+| Symptom | What to check |
+| --- | --- |
+| Clicking the object produces no face | Check foreground and background roles. In Mosaic, a face needs four ordered corners or three followed by Enter. When extending existing topology, begin on a snap target. In Pen, check that strokes intersect within the same group. |
+| A strip wraps the wrong way or fails to form | For an open strip, check Alignment and drawing direction. For a closed strip, enable Auto Loop and place points along the length of a form with a clear cross-section. |
+| A brush reaches a nearby part of the mesh | Choose Surface falloff and reduce Brush Radius. In Grab, enable Fix Points Out of Range. |
+| Smart Bridge or a loop cut produces no preview | For Smart Bridge, pick an exposed rim with a continuous, unambiguous boundary. For a loop cut, start on a connected strip of quads. A branch, triangle, or open end can stop traversal. |
+| One side refuses edits | Check X Symmetry. Work on the side established by the first click, or disable symmetry to edit independently. |
+| The reference or its wires disappeared | Check High Background, Wireframe, and their respective transparency settings. If only back-side topology is missing, check Front Face and No Depth. |
