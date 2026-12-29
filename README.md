@@ -51,6 +51,11 @@ Use Mosaic where the placement of each corner matters, such as the transition be
 
 Click the reference to place the first guide point, then click farther along the intended flow. The second point establishes the first span. Continue clicking to extend the strip. Drag an existing guide point to reposition it while the line is active. Right-click away from the guide to finish it. Between point edits, **Enter** also finishes the active line. During a handle drag, **Esc** reverts that handle edit. Between drags, Esc finishes the line, so use **Undo** to reverse an earlier change.
 
+
+<img width="1778" height="927" alt="Draw Line" src="https://github.com/user-attachments/assets/1a1d9053-fd74-4e5b-b93d-cd991bf0120a" />
+
+
+
 | Control | What it changes |
 | --- | --- |
 | Alignment | **Center** distributes an open strip across both sides of the guide. **Right** and **Left** place it on the corresponding side relative to the drawing direction and surface normal. The length of the first span establishes the width of an open strip. |
